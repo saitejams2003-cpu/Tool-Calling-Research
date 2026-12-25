@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How Frontier LLM Agents Actually Use Tools — Independent Trace Study</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">Independent Multi-Benchmark Trace Audit · Discovery Split Only</div>
+      <h1>How Frontier LLM Agents Actually Use Tools</h1>
+      <p class="subtitle">
+        A step-by-step qualitative and quantitative study of real agent execution traces across
+        <code>tau2-bench</code>, <code>Toolathlon</code>, <code>SWE-bench</code>, <code>Terminal-Bench</code>,
+        <code>GAIA2</code>, <code>MCPMark</code>, <code>Exgentic</code>, <code>AgentDojo</code>, and <code>BFCL</code>.
+        We read passes and failures alike to uncover what current benchmarks miss.
+      </p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <div class="container tab-bar">
+      <button class="active" data-tab="overview">Overview & Findings</button>
+      <button data-tab="explorer">Run Explorer</button>
+      <button data-tab="paradigm">Paradigm & Open Questions</button>
+      <button data-tab="coverage">Coverage & Missing Traces</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="panel active" id="tab-overview">
+      <h2 class="section-title">Emerging Patterns from Step-by-Step Trace Reading</h2>
+      <p class="section-desc">
+        Work in progress (Stage 1 reading). Every pattern below is grounded in full-run notes on the discovery split;
+        full-discovery counts and kill-test verification follow in Stage 2.
+      </p>
+      <div class="card-grid" id="highlights-grid"></div>
+
+      <div class="card">
+        <h3>Protocol & Integrity Guarantees</h3>
+        <p><strong>Discovery split only:</strong> All exploratory reading uses only the 60% discovery partition (<code>part_of() == "discovery"</code>). The 40% confirm split remains untouched.</p>
+        <p><strong>Read before counting:</strong> Every run is read step-by-step in order alongside its policy, KB docs, and tool schemas. Passes are audited for hidden defects.</p>
+        <p><strong>Licence hygiene:</strong> No raw traces and zero verbatim conversations from HAL, AgentSuite, or cx_cmu are republished—only run IDs, summaries, and our own analysis.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-explorer">
+      <h2 class="section-title">Interactive Run Explorer</h2>
+      <p class="section-desc">Click any run to inspect the turning point, agent knowledge boundary, truthfulness audit, and hidden pass flaws.</p>
+      <div class="filters">
+        <select id="f-bench"><option value="">All Benchmarks</option></select>
+        <select id="f-outcome">
+          <option value="">All Outcomes</option>
+          <option value="fail">Failures Only</option>
+          <option value="pass">Passes Only</option>
+        </select>
+        <input id="f-search" type="search" placeholder="Search run ID, task, quote, or keyword (e.g. DB-hash, Shadow DOM, hallucinated)..." />
+      </div>
+      <div id="run-count" style="font-size:0.86rem;color:#475569;margin-bottom:0.75rem;"></div>
+      <div id="runs-list"></div>
+    </section>
+
+    <section class="panel" id="tab-paradigm">
+      <h2 class="section-title">Current Evaluation Paradigm & Open Research Questions</h2>
+      <p class="section-desc">Literature synthesis (2024–2026) and candidate ICLR / ICML / NeurIPS / ACL / EMNLP research questions answerable from public traces.</p>
+      <div class="md-box" id="doc-paradigm"></div>
+    </section>
+
+    <section class="panel" id="tab-coverage">
+      <h2 class="section-title">Reading Coverage (Stage 1)</h2>
+      <p class="section-desc">Exact counts of runs read fully vs. partly across benchmarks and models.</p>
+      <table style="margin-bottom:1.75rem;">
+        <thead>
+          <tr><th>Benchmark</th><th>Model</th><th>Total</th><th>Read Fully</th><th>Read Partly</th><th>Pass</th><th>Fail</th></tr>
+        </thead>
+        <tbody id="coverage-body"></tbody>
+      </table>
+
+      <h2 class="section-title">Missing Public Trace Datasets (Scout Report)</h2>
+      <p class="section-desc">Audit of major public agent trajectory releases we do not yet hold locally.</p>
+      <div class="md-box" id="doc-missing" style="margin-bottom:1.75rem;"></div>
+
+      <h2 class="section-title">Sampling Plan</h2>
+      <div class="md-box" id="doc-plan"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Tool-Calling Research Study · Published via GitHub Pages · Discovery-split audit notes only (no raw traces).
+    </div>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>
